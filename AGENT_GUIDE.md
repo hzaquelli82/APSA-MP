@@ -5,7 +5,7 @@ Este documento sirve como la fuente de verdad para cualquier Agente de IA (Antig
 ## **I. 🎯 Misión del Proyecto**
 
 Objetivo: Desarrollar un sistema de cálculo de requerimientos de materia prima para una fábrica de alimentos balanceados.  
-Funcionalidad Core: El sistema debe conectarse a una base de datos de producción (MySQL) a través de un túnel seguro (SSH), consultar las fórmulas habilitadas y calcular cuánta materia prima se necesita basándose en una carga de producción simulada o real.
+Funcionalidad Core: El sistema debe conectarse a una base de datos de producción (MySQL) con conexion local, consultar las fórmulas habilitadas y calcular cuánta materia prima se necesita basándose en una carga de producción simulada o real.
 
 ## **II. 🔒 Gestión de Secretos y Seguridad (CRÍTICO)**
 
@@ -22,17 +22,15 @@ Los datos sensibles se almacenan en la carpeta .secrets/ en la raíz del proyect
 
 El agente debe asumir que el archivo de configuración contiene:
 
-1. **SSH:** Host, Puerto, Usuario, Ruta a la llave privada (PKey path).  
-2. **MySQL:** Host (generalmente 127.0.0.1 o localhost relativo al túnel), Puerto, Usuario, Password, Nombre de la DB.
+1. **MySQL:** Host (generalmente 127.0.0.1 o localhost), Puerto, Usuario, Password, Nombre de la DB.
 
 ## **III. 🗺️ Arquitectura del Código**
 
 El código debe seguir una estructura modular en src/:
 
 * **src/database/**:  
-  * Debe manejar el contexto del Túnel SSH (sshtunnel).  
   * Debe manejar la conexión MySQL (mysql.connector o SQLAlchemy).  
-  * *Patrón:* Usar Context Managers (with statement) para asegurar que el túnel y la conexión se cierren automáticamente.  
+  * *Patrón:* Usar Context Managers (with statement) para asegurar que la conexión se cierren automáticamente.  
 * **src/services/**:  
   * calculation\_service.py: Contiene la lógica matemática de la explosión de materiales.  
   * formula\_service.py: Obtiene las recetas de la base de datos.  

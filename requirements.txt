@@ -1,0 +1,17 @@
+# APSA-MP - Dependencias
+# Sistema de Cálculo de Requerimientos de Materia Prima
+
+# Conexión a base de datos
+mysql-connector-python>=8.0.0
+sshtunnel>=0.4.0
+
+# Análisis de datos
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Notebooks y desarrollo
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Utilidades
+python-dotenv>=1.0.0

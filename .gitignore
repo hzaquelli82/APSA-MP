@@ -44,3 +44,16 @@ Ignoramos la carpeta de secretos, pero permitimos el archivo de ejemplo
 
 .secrets/*
 !.secrets/config.example.json
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data exports
+data_exports/
+*.csv
+*.xlsx
+
+# Logs
+logs/
+*.log
