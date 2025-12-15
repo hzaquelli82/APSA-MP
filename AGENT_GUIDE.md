@@ -48,18 +48,24 @@ El código debe seguir una estructura modular en src/:
 
 El agente debe generar consultas SQL compatibles con esta estructura:
 
-1. **formulas\_cabecera**:  
-   * id (INT), nombre (VARCHAR), estado (ENUM: 'ACTIVA', 'INACTIVA').  
+1. **formulas**:  
+   * NroID (INT), Nombre (VARCHAR), VT (tinyint(1): 1=ACTIVA, 0=INACTIVA).  
    * *Filtro:* Solo se deben calcular fórmulas con estado \= 'ACTIVA'.  
-2. **formulas\_detalle**:  
-   * formula\_id (FK), materia\_prima\_id (FK), cantidad\_kg (FLOAT).  
-   * *Nota:* La cantidad suele ser por tonelada de producto terminado o por batch. Verificar unidad.  
-3. **materias\_primas**:  
-   * id (INT), nombre (VARCHAR), stock\_actual (FLOAT).
+2. **datosx**:  
+   * IDF (FK), IDP (FK), Set (FLOAT).  
+   * *Nota:* La cantidad suele ser por kilogramo de producto por batch.
+3. **productox**:  
+   * NroID (INT), Nombre (VARCHAR), stock\_actual (FLOAT).
 
 ### **Algoritmo de Cálculo**
+ 
+   Para cada materia prima 'x', el requerimiento total se calcula sumando las cantidades de 'x' necesarias para cada lote de producción 'i' en las diferentes fórmulas activas.  
+   
+   $$\text{Total MP}_x = \sum_{i=1}^{n} (\text{Producción de Lote}_i \times \text{Cantidad de MP}_x \text{ por unidad de Lote en Fórmula}_i)$$
 
-$$\\text{Total MP}\_x \= \\sum\_{i=1}^{n} (\\text{Batch}\_i \\times \\text{Kg}\_x \\text{ por Batch en Fórmula}\_i)$$
+### **Base de datos local**
+
+Se debe crear una base de datos local para almacenar el stock de las materias primas.
 
 ## **V. 🎨 Estándares de Código (PEP 8\)**
 
