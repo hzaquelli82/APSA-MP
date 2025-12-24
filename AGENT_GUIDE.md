@@ -53,7 +53,7 @@ El agente debe generar consultas SQL compatibles con esta estructura:
    * IDF (FK), IDP (FK), Set (FLOAT).  
    * *Nota:* La cantidad suele ser por kilogramo de producto por batch.
 3. **productox**:  
-   * NroID (INT), Nombre (VARCHAR), stock\_actual (FLOAT).
+   * NroID (INT), Nombre (VARCHAR).
 
 ### **Algoritmo de Cálculo**
  
@@ -63,7 +63,8 @@ El agente debe generar consultas SQL compatibles con esta estructura:
 
 ### **Base de datos local**
 
-Se debe crear una base de datos local para almacenar el stock de las materias primas.
+1. Se debe crear una base de datos local para almacenar el stock de las materias primas en postgresql.
+2. En la carpeta context se encuentra información adicional para crear la base de datos local.
 
 ## **V. 🎨 Estándares de Código (PEP 8\)**
 
